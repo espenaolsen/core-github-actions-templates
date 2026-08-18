@@ -24,7 +24,7 @@ inputs:
       'Name of the workflow artifact that the raw .trx test result files are uploaded to. Must be unique within the
       workflow run.'
     required: false
-    default: 'smoketest-results-${{ github.job }}'
+    default: 'smoketest-results-${{ github.job }}-${{ github.action }}'
   test-results-retention-days:
     description: 'How many days to keep the uploaded test result artifact.'
     required: false
@@ -66,6 +66,7 @@ runs:
     # Without this upload the files die with the runner.
     - name: Upload test results
       if: always()
+      continue-on-error: true
       uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
       with:
         name: ${{ inputs.test-results-artifact-name }}
